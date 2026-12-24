@@ -50,7 +50,7 @@ main{padding-bottom:80px}[hidden]{display:none!important}
 <button id="give">Give Ankush 🎁</button>
 <p id="msg" role="status"></p>
 <div id="after" hidden>
-<a class="btn" id="pay">Pay with UPI app</a><button id="copy">Copy UPI ID</button>
+<div id="pay"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAABrElEQVR4nO1a0YrDMAyTjv7/L+seLLdJj8IejtoDe6O0qWBCKI7jjMIH8fMJaFCDGtSgXkUdAMC4F0WIAgHoHC3h1RV1AAhNQiUuKp2jbdlX6QUCAoQ0FwnlaAmvr0ARAkCK0jPqfV5dUc5ZIkA9ot7n1Qjl+Wh1LJS4jfZlX6WX9aEYVzGXySpeXVEHsPgIgCDPxmW0K/v3UZCkWButlb8S/EJSV/aFKELiZSzmzKzm1Qx1zkeRzvOWjOE31fDqiqLgumtJ8EJuicTZD20R/iIocdUpfJWFRVf2RaioHpy/FHtIxovJX3u4XgXTWgDE3EuOvx5Q8ocAyKwqOPn+Hl4fXT0gzOU75KUt+6L18bqhV8Xo7Mgdi7bsq/I9CEWJGvLJGZ/jr1tc/kK6ae1OY/y1xzUNI3kt+Suep17dYusLRolvj7lNwdFrje18KH3Gs8U6+f4Wt/Ohq6XD3IWPv9a4nw8BriS8Iari9RUo0gV+CHg1Wb+C/Suo4/YcK2LMwtwN9WVfpleWqSIg6jrm5uT7LfbzoVgP//4lrCv74vrrlV8c1KAGNaj/Qf0CiHC8Qu1XMT4AAAAASUVORK5CYII=" alt="Ankush UPI QR code" style="width:220px;max-width:100%;border-radius:12px"><p>QR scan karo, ya UPI ID copy karke apne UPI app mein paste karo. Phir amount aur apna naam likho.</p></div><button id="copy">Copy UPI ID</button>
 <p>UPI ID: <b>Ankush-hu-bhai@fam</b></p>
 <a class="btn" id="send" target="_blank" rel="noopener">Send my wish on WhatsApp</a>
 <p id="back"></p>
@@ -91,7 +91,7 @@ async function order(pay){
   $("pay").href="upi://pay?pa="+encodeURIComponent(UPI)+"&pn=Ankush&cu=INR&am="+amount+"&tn="+encodeURIComponent((name+": "+wish).slice(0,50));
   $("send").href="https://wa.me/?text="+encodeURIComponent(wish+(pay?"\nMy gift: ₹"+amount:"")+"\nFrom "+name);
   $("back").textContent="Your return gift: "+gifts[Math.floor(Math.random()*gifts.length)];
-  $("msg").textContent=pay?"Now tap Pay to finish your gift.":"Thank you for your wish!";
+  $("msg").textContent=pay?"Ab ₹"+amount+" bhejne ke liye QR ya UPI ID use karo.":"Thank you for your wish!";
   $("after").scrollIntoView({behavior:"smooth"});
   try{
     if(!db)throw 0;
